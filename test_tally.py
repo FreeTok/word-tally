@@ -12,3 +12,6 @@ class WordCountTests(unittest.TestCase):
 
     def test_ignore_case(self):
         self.assertEqual(count_words(["Tea", "tea"], ignore_case=True), {"tea": 2})
+
+    def test_empty_input(self):
+        self.assertEqual(count_words([]), {})
