@@ -19,4 +19,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     counts = count_words(sys.stdin, args.ignore_case)
     for word, count in counts.most_common():
-        print(word, count)
+        print(word, count, sep="\t")
