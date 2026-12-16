@@ -1,9 +1,10 @@
+import re
 import sys
 from collections import Counter
 
 
 def count_words(lines):
-    return Counter(word for line in lines for word in line.split())
+    return Counter(word for line in lines for word in re.findall(r"\w+", line))
 
 
 if __name__ == "__main__":
