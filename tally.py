@@ -22,4 +22,4 @@ if __name__ == "__main__":
         parser.error("limit must be positive")
     counts = count_words(sys.stdin, args.ignore_case)
     for word, count in counts.most_common(args.limit):
-        print(word, count)
+        print(word, count, sep="\t")
