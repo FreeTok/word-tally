@@ -17,3 +17,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest
+
+  secrets:
+    name: TruffleHog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Scan tracked files
+        run: |
+          mkdir "$RUNNER_TEMP/scan"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/scan"
+          docker run --rm --network none -v "$RUNNER_TEMP/scan:/scan:ro" -w /scan \
+            trufflesecurity/trufflehog:3.100.1 filesystem . --no-update --no-verification \
+            --github-actions --fail --fail-on-scan-errors
