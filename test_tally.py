@@ -29,7 +29,10 @@ class LimitTests(unittest.TestCase):
     def test_top_word(self):
         result = self.run_cli("1")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout.split(), ["dog", "2"])
+        self.assertEqual(result.stdout, "dog\t2\n")
 
     def test_zero_limit(self):
         self.assertEqual(self.run_cli("0").returncode, 2)
+
+    def test_negative_limit(self):
+        self.assertEqual(self.run_cli("-1").returncode, 2)
